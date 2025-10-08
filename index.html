@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SerendiGo: Sri Lanka & World Explorations</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="icon.jpg" type="image/x-icon" />
+    <style>
+      .body-style {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background-color: #f4f7f9;
+        color: #1a202c;
+        line-height: 1.6;
+        scroll-behavior: smooth;
+      }
+
+      .link-style {
+        text-decoration: none;
+        color: #2b90ff;
+        transition: color 0.2s;
+      }
+
+      .link-style:hover {
+        color: #007bff;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* SECTION STYLES */
+      .section-spacing {
+        padding: 100px 0 50px 0;
+        min-height: 50vh;
+      }
+
+      .heading-primary {
+        text-align: center;
+        color: #2b90ff;
+        margin-bottom: 30px;
+        font-size: 2.2rem;
+        font-weight: 700;
+      }
+
+      .heading-secondary {
+        color: #007bff;
+        margin-top: 20px;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      /* CARD STYLES */
+      .card-section {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin: 30px auto;
+        padding: 30px;
+        transition: box-shadow 0.3s, transform 0.3s;
+      }
+
+      .card-section:hover {
+        box-shadow: 0 8px 20px rgba(43, 144, 255, 0.15);
+      }
+
+      .image-responsive {
+        display: block;
+        margin: 25px auto;
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      /* NAVBAR STYLES  */
+      .navbar {
+        background: #020024;
+        background: radial-gradient(
+          circle,
+          rgba(2, 0, 36, 1) 0%,
+          rgba(9, 9, 121, 1) 35%,
+          rgba(0, 212, 255, 1) 100%
+        );
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+      }
+
+      .navbar-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 12px 0;
+        flex-wrap: wrap;
+      }
+
+      .navbar-link {
+        margin: 5px 8px;
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 5px 10px;
+        border-radius: 8px;
+        transition: background-color 0.3s;
+        text-decoration: none;
+      }
+
+      .navbar-link:hover {
+        background-color: rgba(255, 255, 255, 0.25);
+        color: #fff;
+      }
+
+      /* HERO SECTION WITH VIDEO BACKGROUND */
+      .hero-section {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: #fff;
+        padding-top: 0;
+        overflow: hidden; 
+      }
+
+      .video-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+
+      /* Overlay to darken video and make text pop */
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 1;
+      }
+
+      /* Content needs higher z-index */
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+        color: #fff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      }
+
+      .hero-text {
+        font-size: 1.25rem;
+        max-width: 700px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      .package-button {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        display: inline-block;
+        margin-top: 15px;
+        font-weight: 600;
+        transition: background-color 0.3s;
+      }
+
+      .package-button:hover {
+        background-color: #0056b3 !important;
+      }
+
+      /* ABOUT SECTION STYLES */
+      .about-content-grid {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+        margin-top: 30px;
+        margin-bottom: 40px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        flex-wrap: wrap;
+      }
+      .about-image {
+        max-width: 40%;
+        min-width: 250px;
+      }
+      .about-text-area {
+        flex: 1;
+      }
+
+      .core-values-list {
+        margin-top: 20px;
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .core-value-item {
+        padding-left: 15px;
+        position: relative;
+        font-weight: 500;
+      }
+      .core-value-item::before {
+        content: "✓";
+        color: #2b90ff;
+        font-weight: 800;
+        position: absolute;
+        left: 0;
+      }
+
+      /* TEAM ROSTER STYLES */
+      .team-roster-header {
+        text-align: center;
+        margin-top: 0;
+        color: #2b90ff;
+        font-size: 1.8rem;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 50px;
+        margin-top: 25px;
+      }
+
+      .team-card {
+        text-align: center;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #e0e0e0;
+        transition: box-shadow 0.3s, transform 0.3s;
+      }
+
+      .team-card:hover {
+        box-shadow: 0 8px 20px rgba(43, 144, 255, 0.2);
+        transform: translateY(-5px);
+      }
+
+      .team-card-image {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 10px;
+        border: 4px solid #007bff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .team-card-name {
+        margin: 5px 0 0;
+        font-size: 1.2rem;
+        color: #1a202c;
+      }
+
+      .team-card-role {
+        margin: 0 0 10px 0;
+        font-size: 0.95rem;
+        color: #2b90ff;
+        font-weight: 600;
+      }
+
+      .team-card-bio {
+        font-size: 0.85rem;
+        color: #666;
+        margin-bottom: 10px;
+        height: 40px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .contact-link-button {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        background-color: #f0f8ff;
+        border-radius: 5px;
+        display: inline-block;
+      }
+
+      /* TESTIMONIALS SECTION STYLES */
+      .testimonials-section {
+        background-color: #e6f2ff;
+        padding-bottom: 70px;
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .testimonial-card {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        position: relative;
+        border-top: 5px solid #007bff;
+        transition: box-shadow 0.3s, transform 0.3s;
+      }
+
+      .testimonial-card:hover {
+        box-shadow: 0 8px 20px rgba(43, 144, 255, 0.2);
+        transform: translateY(-3px);
+      }
+
+      .quote-text {
+        font-style: italic;
+        font-size: 1.05rem;
+        margin-top: 0;
+        color: #444;
+        quotes: "“" "”" "‘" "’";
+      }
+
+      .quote-text::before {
+        content: open-quote;
+        font-size: 2em;
+        color: #2b90ff;
+        line-height: 0.1em;
+        margin-right: 5px;
+        vertical-align: -0.4em;
+        display: inline-block;
+      }
+
+      .quote-source {
+        text-align: right;
+        font-weight: 700;
+        color: #007bff;
+        margin: 15px 0 0;
+        font-size: 0.95rem;
+      }
+
+      /* DESTINATIONS SECTION STYLES */
+      .destination-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .destination-card {
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s, transform 0.3s;
+      }
+
+      .destination-card:hover {
+        box-shadow: 0 8px 20px rgba(43, 144, 255, 0.2);
+        transform: translateY(-5px);
+      }
+
+      .destination-card-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        margin: 0;
+        border-radius: 0;
+      }
+
+      .card-content-padding {
+        padding: 15px;
+      }
+
+      .card-content-title {
+        color: #2b90ff;
+        margin-top: 0;
+        margin-bottom: 5px;
+        font-size: 1.2rem;
+      }
+
+      .card-content-text {
+        font-size: 0.95rem;
+        color: #555;
+        margin-bottom: 10px;
+      }
+
+      .tag-style {
+        display: inline-block;
+        background-color: #e6f2ff;
+        color: #007bff;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      /* PACKAGES SECTION STYLES */
+      .packages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+      }
+
+      .package-card {
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s, transform 0.3s;
+      }
+
+      .package-card-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        margin: 0;
+        border-radius: 0;
+      }
+
+      .package-details {
+        padding: 15px;
+      }
+
+      .package-list {
+        list-style: none;
+        padding: 0;
+        font-size: 0.95rem;
+        color: #555;
+        margin-top: 10px;
+        margin-bottom: 15px;
+      }
+      .package-list-item::before {
+        content: "→";
+        color: #2b90ff;
+        font-weight: 700;
+        margin-right: 8px;
+      }
+
+      .package-price {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #ff6347;
+        margin-bottom: 10px;
+      }
+
+      /* GALLERY & BLOG STYLES */
+      .main-content-grid {
+        display: flex;
+        gap: 40px;
+        padding: 100px 15px 50px 15px;
+        flex-wrap: wrap;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .content-section-flex {
+        padding: 0;
+        min-height: auto;
+        flex: 1 1 45%;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      .gallery-image {
+        margin-bottom: 30px;
+        border-radius: 6px;
+        height: 200px;
+        object-fit: cover;
+        width: 100%;
+        transition: transform 0.3s;
+      }
+
+      .gallery-image:hover {
+        transform: scale(1.05);
+      }
+
+      .blog-post-card {
+        background-color: #f7f7f7;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        transition: box-shadow 0.3s;
+      }
+
+      .blog-post-card:hover {
+        box-shadow: 0 4px 10px rgba(43, 144, 255, 0.1);
+      }
+
+      .blog-post-title {
+        color: #007bff;
+        margin-top: 0;
+        font-size: 1.25rem;
+      }
+
+      .blog-post-summary {
+        font-size: 0.95rem;
+        margin-top: 5px;
+        color: #333;
+      }
+
+      .blog-image-preview {
+        height: 150px;
+        object-fit: cover;
+      }
+
+      .read-more-link {
+        font-weight: 700;
+        display: inline-block;
+        margin-top: 10px;
+      }
+
+      /* CONTACT & FOOTER STYLES */
+      .contact-grid {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+      .contact-info {
+        flex: 1 1 45%;
+      }
+      .contact-map-placeholder {
+        flex: 1 1 35%;
+        min-height: 300px;
+        background-color: #e6f2ff;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #007bff;
+        font-weight: 600;
+      }
+
+      .footer-style {
+        background-color: #1a202c;
+        color: #e2e8f0;
+        text-align: center;
+        padding: 20px 0;
+        font-size: 0.9rem;
+      }
+
+      .btnMusic {
+        margin-bottom: 8px;
+        margin-left: 138%;
+        padding: 8px;
+        color: white;
+        border-color: white;
+        background-color: transparent;
+        border-radius: 22px;
+      }
+
+      .btnMusic:active {
+        background-color: white;
+        color: black;
+      }
+    </style>
+  </head>   
+  <body class="body-style">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-content container">
+        <a class="navbar-link" href="#home">Home</a>
+        <a class="navbar-link" href="#destinations">Destinations</a>
+        <a class="navbar-link" href="#packages">Packages</a>
+        <a class="navbar-link" href="#testimonials">Reviews</a>
+        <a class="navbar-link" href="#gallery-blog">Content</a>
+        <a class="navbar-link" href="#about">About</a>
+        <a class="navbar-link" href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- Home Section  -->
+    <section id="home" class="hero-section">
+      <video class="video-background" autoplay loop muted playsinline>
+        <source src="seaWaveVideo.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content container">
+          <audio id="bg-music" loop>
+            <source src="oceanWaves.mp3" type="audio/mpeg" />
+            Your browser does not support the audio element.
+          </audio>
+          <button
+            class="btnMusic"
+            onclick="document.getElementById('bg-music').play();"
+          >
+            Play
+          </button>
+
+          <button
+            class="btnMusic"
+            onclick="document.getElementById('bg-music').pause(); document.getElementById('bg-music').currentTime = 0;"
+          >
+            Stop
+          </button>
+
+        <h2 class="hero-title">Your Journey Starts Here.</h2>
+        <p class="hero-text">
+          Explore the pearl of the Indian Ocean—Sri Lanka—and the world's most
+          captivating destinations. Culture, Adventure, Relaxation, Curated just
+          for you.
+        </p>
+        <a
+          class="package-button"
+          href="#packages"
+          style="width: 200px; margin-top: 20px"
+          >View Packages</a
+        >
+      </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="section-spacing card-section container">
+      <h2 class="heading-primary">Top Destinations</h2>
+      <p
+        class="text-center card-content-text"
+        style="max-width: 700px; margin: 0 auto 30px"
+      >
+        From the misty mountains of Ceylon to the metropolitan splendor of
+        global cities, choose your adventure. Our experts have vetted every
+        location for safety, experience, and beauty.
+      </p>
+
+      <h3 class="heading-secondary">Our Curated Destinations:</h3>
+      <div class="destination-grid">
+        <!-- SL Destination 1: Sigiriya -->
+        <div class="destination-card">
+          <img
+            class="destination-card-image"
+            src="sigiriyaRock.jpg"
+            alt="Sigiriya Rock Fortress"
+          />
+          <div class="card-content-padding">
+            <h4 class="card-content-title">Sigiriya: The Lion Rock</h4>
+            <p class="card-content-text">
+              Ascend the ancient rock fortress, marvel at the Frescoes, and
+              witness the panoramic view. A true marvel of ancient engineering
+              and royal history.
+            </p>
+            <span class="tag-style">UNESCO Heritage</span>
+          </div>
+        </div>
+
+        <!-- SL Destination 2: Ella -->
+        <div class="destination-card">
+          <img
+            class="destination-card-image"
+            src="b.jpg"
+            alt="Nine Arch Bridge Ella"
+          />
+          <div class="card-content-padding">
+            <h4 class="card-content-title">Ella: Highlands Escape</h4>
+            <p class="card-content-text">
+              The heart of tea country, famous for the Nine Arch Bridge, hiking
+              Little Adam's Peak, and picturesque train journeys through the
+              mist.
+            </p>
+            <span class="tag-style">Nature & Adventure</span>
+          </div>
+        </div>
+
+        <!-- SL Destination 3: Yala -->
+        <div class="destination-card">
+          <img
+            class="destination-card-image"
+            src="c.jpg"
+            alt="Leopard in Yala National Park"
+          />
+          <div class="card-content-padding">
+            <h4 class="card-content-title">Yala National Park: Safari</h4>
+            <p class="card-content-text">
+              Premier destination for spotting leopards, elephants, and a
+              diverse range of migratory birds. The ultimate wildlife
+              photographic experience.
+            </p>
+            <span class="tag-style">Wildlife Safari</span>
+          </div>
+        </div>
+
+        <!-- World Destination 1: Paris -->
+        <div class="destination-card">
+          <img
+            class="destination-card-image"
+            src="effelTower.jpg"
+            alt="Eiffel Tower Paris"
+          />
+          <div class="card-content-padding">
+            <h4 class="card-content-title">Paris, France: City of Light</h4>
+            <p class="card-content-text">
+              Romance and history, from the Eiffel Tower to the Louvre Museum
+              and cozy sidewalk cafes. Indulge in world-class cuisine and
+              architecture.
+            </p>
+            <span class="tag-style">European Gem</span>
+          </div>
+        </div>
+
+        <!-- World Destination 2: Tokyo -->
+        <div class="destination-card">
+          <img
+            class="destination-card-image"
+            src="tokyo.jpg"
+            alt="Tokyo Skyscraper"
+          />
+          <div class="card-content-padding">
+            <h4 class="card-content-title">
+              Tokyo, Japan: Future Meets Tradition
+            </h4>
+            <p class="card-content-text">
+              A blend of ultra-modernity and tradition, famous for neon-lit
+              streets, tranquil Zen gardens, and unparalleled tech experiences.
+            </p>
+            <span class="tag-style">Asia City Break</span>
+          </div>
+        </div>
+
+        <!-- World Destination 3: Maldives -->
+        <div class="destination-card">
+          <img
+            class="destination-card-image"
+            src="overwater maldives.jpg"
+            alt="Maldives Overwater Bungalow"
+          />
+          <div class="card-content-padding">
+            <h4 class="card-content-title">Maldives: Barefoot Luxury</h4>
+            <p class="card-content-text">
+              Unparalleled luxury with overwater bungalows, crystal-clear
+              lagoons, and world-class snorkeling access. Perfect for
+              honeymooners.
+            </p>
+            <span class="tag-style">Luxury Resort</span>
+          </div>
+        </div>
+
+        <!-- SL Destination 4: Kandy -->
+        <div class="destination-card">
+          <img
+            class="destination-card-image"
+            src="kandyLake.jpg"
+            alt="Temple of the Tooth Relic Kandy"
+          />
+          <div class="card-content-padding">
+            <h4 class="card-content-title">Mirissa: The Coastal Paradise</h4>
+            <p class="card-content-text">
+              Home to the sacred Temple of the Tooth Relic, this city offers a
+              rich cultural heritage nestled among lush green hills and a vast
+              lake.
+            </p>
+            <span class="tag-style">Cultural Center</span>
+          </div>
+        </div>
+
+        <!-- SL Destination 5: Mirissa -->
+        <div class="destination-card">
+          <img class="destination-card-image" src="mirissa.jpg" alt="Mirissa" />
+          <div class="card-content-padding">
+            <h4 class="card-content-title">Mirissa: The Coastal Paradise</h4>
+            <p class="card-content-text">
+              A vibrant coastal town, famous for whale watching, golden sandy
+              beaches, surfing, and unforgettable sunsets by the Indian Ocean
+            </p>
+            <span class="tag-style">Nature & Adventure</span>
+          </div>
+        </div>
+
+        <!-- World Destination 4: Rome -->
+        <div class="destination-card">
+          <img
+            class="destination-card-image"
+            src="Colosseum.jpg"
+            alt="Colosseum in Rome"
+          />
+          <div class="card-content-padding">
+            <h4 class="card-content-title">Rome, Italy: Eternal City</h4>
+            <p class="card-content-text">
+              Walk in the footsteps of emperors. Explore the Colosseum, the
+              Roman Forum, and enjoy the authentic flavors of Italian pasta and
+              gelato.
+            </p>
+            <span class="tag-style">History & Food</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="section-spacing testimonials-section">
+      <div class="container">
+        <h2 class="heading-primary">What Our Travelers Say</h2>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <p class="quote-text">
+              The 5-day escape to the Maldives was perfection! The logistics
+              handled by Dissanayaka were flawless, and the recommended resort
+              was divine. Truly a stress-free luxury trip.
+            </p>
+            <p class="quote-source">— The Reynolds Family (UK)</p>
+          </div>
+
+          <div class="testimonial-card">
+            <p class="quote-text">
+              Dissanayaka guidance through the Cultural Triangle was the
+              highlight of our vacation. His deep knowledge of the ancient sites
+              made history come alive. Highly recommend!
+            </p>
+            <p class="quote-source">— Joe & West Allen (USA)</p>
+          </div>
+
+          <div class="testimonial-card">
+            <p class="quote-text">
+              From the moment we landed, SerendiGo had everything covered. The
+              commitment to local, sustainable travel was obvious and made the
+              trip feel meaningful.
+            </p>
+            <p class="quote-source">— Barry A. (Australia)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="section-spacing container card-section">
+      <h2 class="heading-primary">Curated Travel Packages</h2>
+      <p
+        class="text-center card-content-text"
+        style="max-width: 700px; margin: 0 auto 30px"
+      >
+        Each package is thoughtfully designed for maximum experience and minimum
+        fuss. Book with confidence!
+      </p>
+      <div class="packages-grid">
+        <!-- Package 1 -->
+        <div class="package-card">
+          <img
+            class="package-card-image"
+            src="temple_of_the_tooth.jpg"
+            alt="Temple of the Tooth Relic Kandy"
+          />
+          <div class="package-details">
+            <h3
+              class="heading-secondary"
+              style="margin-top: 0; margin-bottom: 5px"
+            >
+              The Cultural Triangle (3 Days)
+            </h3>
+            <p class="card-content-text">
+              Discover Sri Lanka's historic core: Kandy (Temple of the Tooth)
+              and Sigiriya (Lion Rock). Includes high-end accommodation and
+              private guide.
+            </p>
+            <ul class="package-list">
+              <li class="package-list-item">Private A/C Transport</li>
+              <li class="package-list-item">Daily Breakfast & Dinner</li>
+              <li class="package-list-item">Guided City Tours</li>
+            </ul>
+            <div class="package-price">Rs.95,000 per person</div>
+            <a href="#contact" class="package-button link-style">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="package-card">
+          <img
+            class="package-card-image"
+            src="overwater maldives.jpg"
+            alt="Overwater bungalows in Maldives"
+          />
+          <div class="package-details">
+            <h3
+              class="heading-secondary"
+              style="margin-top: 0; margin-bottom: 5px"
+            >
+              Maldives Luxury Escape (5 Days)
+            </h3>
+            <p class="card-content-text">
+              Five days of pure tropical bliss. Stay in an overwater villa,
+              enjoy sunset cruises, and unlimited snorkeling/diving access.
+            </p>
+            <ul class="package-list">
+              <li class="package-list-item">5-Star Resort Stay</li>
+              <li class="package-list-item">All-Inclusive Meals</li>
+              <li class="package-list-item">Island Hopping Excursion</li>
+            </ul>
+            <div class="package-price">Rs.250,000 per person</div>
+            <a href="#contact" class="package-button link-style">Book Now</a>
+          </div>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="package-card">
+          <img
+            class="package-card-image"
+            src="swiss.jpg"
+            alt="Swiss Alps, European Mountains"
+          />
+          <div class="package-details">
+            <h3
+              class="heading-secondary"
+              style="margin-top: 0; margin-bottom: 5px"
+            >
+              Grand European Tour (7 Days)
+            </h3>
+            <p class="card-content-text">
+              Experience the magic of three European gems: Paris, Rome, and the
+              Swiss Alps. Includes inter-city travel and select attraction
+              entry.
+            </p>
+            <ul class="package-list">
+              <li class="package-list-item">Round-trip Flights Included</li>
+              <li class="package-list-item">4-Star Hotel Accommodation</li>
+              <li class="package-list-item">Certified Local Guides</li>
+            </ul>
+            <div class="package-price">Rs.450,000 per person</div>
+            <a href="#contact" class="package-button link-style">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY AND BLOG WRAPPER -->
+    <div id="gallery-blog" class="main-content-grid container">
+      <!-- Gallery Section -->
+      <section
+        id="gallery"
+        class="content-section-flex card-section"
+        style="margin: 0; padding: 30px"
+      >
+        <h2 class="heading-primary" style="margin-top: 0">
+          Memories We Made: The SerendiGo Gallery
+        </h2>
+        <p
+          class="card-content-text text-center"
+          style="margin-bottom: 30px; font-weight: 500"
+        >
+          Explore the vivid moments captured by our community. Our gallery is
+          segmented into three core experiences: <b>Ancient Heritage</b>,
+          <b>Highland Scenery</b>, and <b>Global Cityscapes</b>, showcasing the
+          breadth of our curated travel routes.
+        </p>
+        <div class="gallery-grid">
+          <img
+            class="gallery-image"
+            src="sigiriya.jpg"
+            alt="Sigiriya Rock Fortress"
+          />
+          <img
+            class="gallery-image"
+            src="anuradhapura.jpg"
+            alt="Ancient Ruins in Anuradhapura"
+          />
+          <img
+            class="gallery-image"
+            src="temple_of_the_tooth.jpg"
+            alt="Temple of the Tooth Relic Kandy"
+          />
+
+          <img
+            class="gallery-image"
+            src="tea plantation.jpg"
+            alt="Sri Lankan Tea Plantation"
+          />
+          <img
+            class="gallery-image"
+            src="nineArch.jpg"
+            alt="Nine Arch Bridge Ella"
+          />
+          <img
+            class="gallery-image"
+            src="misty hils.jpg"
+            alt="Misty Hills Nuwara Eliya"
+          />
+
+          <img class="gallery-image" src="yala.jpg" alt="Yala Leopard" />
+          <img
+            class="gallery-image"
+            src="gallfort.jpg"
+            alt="Galle Fort Lighthouse"
+          />
+          <img
+            class="gallery-image"
+            src="mirissa.jpg"
+            alt="Mirissa Beach Coastline"
+          />
+
+          <img
+            class="gallery-image"
+            src="effelTower.jpg"
+            alt="Paris Eiffel Tower"
+          />
+          <img
+            class="gallery-image"
+            src="tokyoCity.jpg"
+            alt="Tokyo Cityscape"
+          />
+          <img
+            class="gallery-image"
+            src="Colosseum.jpg"
+            alt="Colosseum in Rome"
+          />
+
+          <img
+            class="gallery-image"
+            src="overwater maldives.jpg"
+            alt="Maldives Overwater Bungalow"
+          />
+          <img class="gallery-image" src="swiss.jpg" alt="Swiss Alps" />
+          <img
+            class="gallery-image"
+            src="tuscany.jpg"
+            alt="Tuscany Italian Landscape"
+          />
+
+          <img
+            class="gallery-image"
+            src="Fishing.jpg"
+            alt="Sri Lankan Fisherman"
+          />
+          <img
+            class="gallery-image"
+            src="dancing.jpg"
+            alt="Traditional Dancer Kandy"
+          />
+          <img class="gallery-image" src="markrt.jpg" alt="Local Market Asia" />
+        </div>
+      </section>
+
+      <!-- Blog Section -->
+      <section id="blog" class="content-section-flex">
+        <div class="card-section" style="margin: 0; padding: 30px">
+          <h2 class="heading-primary" style="margin-top: 0">
+            Travel Stories & Expert Tips
+          </h2>
+
+          <div class="blog-post-card">
+            <div class="blog-post-content">
+              <h3 class="blog-post-title">
+                The Secret Sands: Top 7 Hidden Beaches in the Indian Ocean
+              </h3>
+              <img
+                class="image-responsive blog-image-preview"
+                src="sunset.jpg"
+                alt="Beach sunset"
+                style="
+                  height: 150px;
+                  object-fit: cover;
+                  margin-top: 5px;
+                  margin-bottom: 10px;
+                "
+              />
+              <p class="blog-post-summary">
+                Beyond the famous resorts, discover hidden coves, turquoise
+                waters, and pristine white sands. We reveal the tranquil secrets
+                of Sri Lanka's <b>South Coast</b> and the untouched islands of
+                the Maldives, perfect for travelers seeking tranquility and a
+                truly private escape.
+              </p>
+              <a class="link-style read-more-link" href="#"
+                >Read the full article &rarr;</a
+              >
+            </div>
+          </div>
+
+          <div class="blog-post-card">
+            <div class="blog-post-content">
+              <h3 class="blog-post-title">
+                48 Hours in Tokyo: The Ultimate Busy Traveler’s Guide
+              </h3>
+              <img
+                class="image-responsive blog-image-preview"
+                src="streetCrossing.jpg"
+                alt="Busy Tokyo street crossing"
+                style="
+                  height: 150px;
+                  object-fit: cover;
+                  margin-top: 5px;
+                  margin-bottom: 10px;
+                "
+              />
+              <p class="blog-post-summary">
+                Short on time? Maximize your weekend trip! Learn to efficiently
+                navigate the <b>Shibuya Crossing</b>, find serenity at the Meiji
+                Jingu Shrine, and savor a quick, authentic breakfast at the
+                <b>Tsukiji Outer Market</b>. We show you how to blend tradition
+                and tech in two fast-paced days.
+              </p>
+              <a class="link-style read-more-link" href="#"
+                >Read the full article &rarr;</a
+              >
+            </div>
+          </div>
+
+          <div class="blog-post-card">
+            <div class="blog-post-content">
+              <h3 class="blog-post-title">
+                Tea Trails and Train Tracks: Discovering Sri Lanka's Highlands
+              </h3>
+              <img
+                class="image-responsive blog-image-preview"
+                src="tea plantation.jpg"
+                alt="Tea plantation in Sri Lanka"
+                style="
+                  height: 150px;
+                  object-fit: cover;
+                  margin-top: 5px;
+                  margin-bottom: 10px;
+                "
+              />
+              <p class="blog-post-summary">
+                This is everything you need to know about the world's most
+                scenic train ride, from Kandy to Ella. We detail the best
+                carriage to book, the essential viewpoints to capture Little
+                Adam's Peak, and where to find the best cup of authentic
+                <b>Ceylon tea</b> straight from the source.
+              </p>
+              <a class="link-style read-more-link" href="#"
+                >Read the full article &rarr;</a
+              >
+            </div>
+          </div>
+
+          <div class="blog-post-card">
+            <div class="blog-post-content">
+              <h3 class="blog-post-title">
+                Gastronomic Journey: The Unmissable Street Food of Rome
+              </h3>
+              <img
+                class="image-responsive blog-image-preview"
+                src="italian streetFoods.jpg"
+                alt="Italian Street Food"
+                style="
+                  height: 150px;
+                  object-fit: cover;
+                  margin-top: 5px;
+                  margin-bottom: 10px;
+                "
+              />
+              <p class="blog-post-summary">
+                Forget the sit-down restaurants for a moment! We guide you
+                through the flavorful chaos of Rome's street food scene,
+                highlighting must-try local delights like crispy
+                <b>Supplí</b> (fried rice balls) and the innovative Roman pizza
+                pockets known as <b>Trapizzino</b>.
+              </p>
+              <a class="link-style read-more-link" href="#"
+                >Read the full article &rarr;</a
+              >
+            </div>
+          </div>
+
+          <div class="blog-post-card">
+            <div class="blog-post-content">
+              <h3 class="blog-post-title">
+                Safari Secrets: Maximizing Your Yala National Park Leopard
+                Sightings
+              </h3>
+              <img
+                class="image-responsive blog-image-preview"
+                src="yala.jpg"
+                alt="Leopard in Yala National Park"
+                style="
+                  height: 150px;
+                  object-fit: cover;
+                  margin-top: 5px;
+                  margin-bottom: 10px;
+                "
+              />
+              <p class="blog-post-summary">
+                Our expert guide shares tips on the best time of day (dawn and
+                dusk), the most reliable zones to patrol, and the etiquette
+                required to respectfully view the majestic
+                <b>Sri Lankan Leopard</b>, the highest concentration of these
+                elusive cats in the world.
+              </p>
+              <a class="link-style read-more-link" href="#"
+                >Read the full article &rarr;</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="section-spacing card-section container">
+      <h2 class="heading-primary">
+        About SerendiGo: Crafting Authentic Journeys
+      </h2>
+      <div class="about-content-grid">
+        <div class="about-text-area">
+          <p>
+            SerendiGo is more than just a travel company; we are your local
+            experts dedicated to crafting authentic and unforgettable journeys
+            from our base in Sri Lanka. Since <b>2018</b>, we have specialized
+            in personalized tours, ensuring every traveler connects deeply with
+            the culture and landscapes they explore.
+          </p>
+          <p>
+            We handle everything: from guided cultural tours of ancient cities
+            like Sigiriya and Polonnaruwa to arranging bespoke transport,
+            luxurious hotel stays, and thrilling wildlife safaris in Yala
+            National Park. Our commitment to sustainable tourism means your
+            adventure benefits local communities while preserving the
+            environment.
+          </p>
+
+          <!-- Core Values Added -->
+          <h3 class="heading-secondary" style="margin-top: 30px">
+            Our Core Values
+          </h3>
+          <ul class="core-values-list">
+            <li class="core-value-item">
+              Authenticity: Experience culture, not just tourism.
+            </li>
+            <li class="core-value-item">
+              Sustainability: Travel responsibly, protect our environment.
+            </li>
+            <li class="core-value-item">
+              Personalization: Every itinerary is tailor-made for you.
+            </li>
+            <li class="core-value-item">
+              Safety: Your well-being is our highest priority, always.
+            </li>
+          </ul>
+        </div>
+        <img
+          class="image-responsive about-image"
+          src="7.jpg"
+          alt="Galle Fort Sri Lanka at sunset."
+        />
+      </div>
+
+      <!-- --- TEAM ROSTER SUB-SECTION ( --- -->
+      <div class="team-roster">
+        <h3 class="team-roster-header">Meet Our Team</h3>
+        <div class="team-grid">
+          <!-- Member 1: T.V.N. Dissanayaka -->
+          <div class="team-card">
+            <img
+              class="team-card-image"
+              src="T.V.N. Dissanayaka.jpg"
+              alt="Image of T.V.N. Dissanayaka"
+            />
+            <h4 class="team-card-name">T.V.N. Dissanayaka</h4>
+            <p class="team-card-role">Team Member</p>
+            <p class="team-card-bio">
+              15 years pioneering sustainable tourism in the region.
+            </p>
+            <a
+              href="mailto:dissanayaka@gmail.lk"
+              class="link-style contact-link-button"
+              >Contact T.V.N. Dissanayaka</a
+            >
+          </div>
+
+          <!-- Member 2: D.A.D.R.Nethmi -->
+          <div class="team-card">
+            <img
+              class="team-card-image"
+              src="D.A.D.R.Nethmi.jpg"
+              alt="Image of D.A.D.R.Nethmi"
+            />
+            <h4 class="team-card-name">D.A.D.R.Nethmi</h4>
+            <p class="team-card-role">Team Member</p>
+            <p class="team-card-bio">
+              Manages all logistics, ensuring seamless travel experiences.
+            </p>
+            <a
+              href="mailto:nethmi@gmail.lk"
+              class="link-style contact-link-button"
+              >Contact D.A.D.R.Nethmi</a
+            >
+          </div>
+
+          <!-- Member 3: M.A.K.Sakunthala -->
+          <div class="team-card">
+            <img
+              class="team-card-image"
+              src="M.A.K.Sakunthala.jpg"
+              alt="Image of M.A.K.Sakunthala"
+            />
+            <h4 class="team-card-name">M.A.K.Sakunthala</h4>
+            <p class="team-card-role">Team Member</p>
+            <p class="team-card-bio">
+              Our local historian, expert on Sigiriya and Kandy culture.
+            </p>
+            <a
+              href="mailto:Sakunthala@gmail.lk"
+              class="link-style contact-link-button"
+              >Contact M.A.K.Sakunthala</a
+            >
+          </div>
+
+          <!-- Member 4: H.N.C.Kandebadda -->
+          <div class="team-card">
+            <img
+              class="team-card-image"
+              src="H.N.C.Kandebadda.jpg"
+              alt="Image of H.N.C.Kandebadda"
+            />
+            <h4 class="team-card-name">H.N.C.Kandebadda</h4>
+            <p class="team-card-role">Team Member</p>
+            <p class="team-card-bio">
+              Specializes in curated tours across Asia and Europe.
+            </p>
+            <a
+              href="mailto:Kandebadda@gmail.lk"
+              class="link-style contact-link-button"
+              >Contact H.N.C.Kandebadda</a
+            >
+          </div>
+
+          <!-- Member 5: D.D.A.S.Premakeerthi -->
+          <div class="team-card">
+            <img
+              class="team-card-image"
+              src="D.D.A.S.Premakeerthi.jpg"
+              alt="Image of D.D.A.S.Premakeerthi"
+            />
+            <h4 class="team-card-name">D.D.A.S.Premakeerthi</h4>
+            <p class="team-card-role">Team Member</p>
+            <p class="team-card-bio">
+              Specializes in curated tours across Asia and Europe.
+            </p>
+            <a
+              href="mailto:Premakeerthi@gmail.lk"
+              class="link-style contact-link-button"
+              >Contact D.D.A.S.Premakeerthi
+            </a>
+          </div>
+
+          <!-- Member 6: M.Thakshila -->
+          <div class="team-card">
+            <img
+              class="team-card-image"
+              src="M.Thakshila.jpg"
+              alt="Image M.Thakshila"
+            />
+            <h4 class="team-card-name">M.Thakshila</h4>
+            <p class="team-card-role">Team Member</p>
+            <p class="team-card-bio">
+              Specializes in curated tours across Asia and Europe.
+            </p>
+            <a
+              href="mailto:thakshila@gmail.lk"
+              class="link-style contact-link-button"
+              >Contact M.Thakshila
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-spacing container">
+      <h2 class="heading-primary">Plan Your Dream Trip</h2>
+      <div class="contact-grid card-section">
+        <div class="contact-info">
+          <p class="card-content-text">
+            Ready to start your adventure? Contact our dedicated travel
+            consultants today to customize your package or inquire about a
+            specific destination. We pride ourselves on providing prompt and
+            friendly service to plan your seamless journey.
+          </p>
+
+          <h3 class="heading-secondary">Get In Touch:</h3>
+          <p class="card-content-text">
+            <b>Email:</b>
+            <a class="link-style" href="mailto:SerendiGo.lk@gmail.com"
+              >SerendiGo.lk@gmail.com</a
+            >
+          </p>
+          <p class="card-content-text">
+            <b>Phone (LK):</b>
+            <a class="link-style" href="tel:+94771234567">+94 77 123 4567</a>
+          </p>
+          <p class="card-content-text">
+            <b>Address:</b> SerendiGo HQ, 123 Ocean Drive, Colombo 03, Sri
+            Lanka
+          </p>
+          <p class="card-content-text">
+            <b>Working Hours:</b> Mon–Sat: 9:00 AM – 6:00 PM (GMT+5:30)
+          </p>
+
+          <h3 class="heading-secondary" style="margin-top: 30px">
+            Follow Our Adventures:
+          </h3>
+          <p class="card-content-text">
+            <img src="instagram.png" width="24px""/><a
+              class="link-style"
+              href="#"
+              >Instagram</a
+            >
+            | <img src="facebook.png" width="24px""/><a
+              class="link-style"
+              href="#"
+              >Facebook</a
+            >
+            | <img src="twitter.png" width="24px""/><a
+              class="link-style"
+              href="#"
+              >Twitter</a
+            >
+            | <img src="pinterest.png" width="24px""/><a
+              class="link-style"
+              href="#"
+              >Pinterest</a
+            >
+          </p>
+        </div>
+        <div class="contact-map-placeholder">
+          <img src="map.png" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-style">
+      <div class="container">
+        © 2025 SerendiGo. All rights reserved. | Crafted with love from
+        Colombo, Sri Lanka.
+      </div>
+    </footer>
+  </body>
+</html>
